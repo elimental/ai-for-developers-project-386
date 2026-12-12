@@ -16,7 +16,30 @@
 
 ## Стек
 
-- Разное
+**API-контракт**
+- TypeSpec 1.19.0
+- OpenAPI 3 (`openapi.yaml`)
+
+**Бэкенд**
+- Kotlin 2.5.0 / Java 21
+- Spring Boot 4.2.0
+- Spring Data JDBC
+- PostgreSQL 17
+- Maven
+- Detekt (статический анализ)
+- openapi-generator-maven-plugin 7.14.0 (генерация серверных интерфейсов)
+
+**Фронтенд**
+- React 19.1.0
+- TypeScript 5.8.3
+- Vite 8.4.2
+- Axios 1.9.0
+- openapi-generator-cli (генерация клиента)
+- Vitest 3.2.2 + Testing Library
+- ESLint 9.29.0
+
+**Инфраструктура**
+- Docker / Docker Compose
 
 ## Установка
 
