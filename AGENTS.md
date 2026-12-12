@@ -56,6 +56,20 @@ docs: описать API в README
 
 Серверные интерфейсы генерируются из `openapi.yaml` плагином `openapi-generator-maven-plugin` при сборке бекенда.
 
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (`github.com/elimental/ai-for-developers-project-386`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-label vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the repo root and `docs/adr/`. See `docs/agents/domain.md`.
+
 ## Переменные окружения бекенда
 
 | Переменная          | По умолчанию                        |
