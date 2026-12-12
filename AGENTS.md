@@ -20,7 +20,12 @@ make backend-test     # тесты бекенда
 make frontend-test    # тесты фронтенда
 make frontend-lint    # линтер фронтенда
 make frontend-typecheck  # проверка типов фронтенда
+make api-lint         # проверить форматирование TypeSpec
+make backend-build    # собрать бэкенд без тестов
+make backend-lint     # запустить detekt на бэкенде
+make frontend-build   # собрать фронтенд
 make db-start         # запустить только PostgreSQL в Docker
+make db-stop          # остановить только PostgreSQL
 make start            # запустить все сервисы
 make stop             # остановить все сервисы
 ```
