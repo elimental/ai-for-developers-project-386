@@ -1,6 +1,6 @@
 .PHONY: help install api-build api-lint backend-build backend-test backend-lint \
         frontend-install frontend-build frontend-test frontend-lint frontend-typecheck \
-        check start stop
+        check start stop hooks-install
 
 MAVEN_FLAGS := -B
 
@@ -49,7 +49,11 @@ frontend-typecheck: frontend-install ## Type-check frontend
 
 # ── Combined ───────────────────────────────────────────────────────────────────
 
-install: api-install frontend-install ## Install all dependencies
+hooks-install: ## Install git hooks (symlinks from hooks/ into .git/hooks/)
+	ln -sf ../../hooks/pre-commit .git/hooks/pre-commit
+	ln -sf ../../hooks/commit-msg .git/hooks/commit-msg
+
+install: api-install frontend-install hooks-install ## Install all dependencies
 
 check: api-lint frontend-lint frontend-typecheck frontend-test backend-lint backend-test ## Run all checks (lint + typecheck + tests)
 

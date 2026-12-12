@@ -13,7 +13,8 @@ docker-compose.yml
 ## Команды
 
 ```bash
-make install          # установить все зависимости
+make install          # установить все зависимости (включая git-хуки)
+make hooks-install    # установить git-хуки отдельно
 make api-build        # скомпилировать TypeSpec → openapi.yaml
 make check            # все проверки: lint + typecheck + тесты (запускать перед коммитом)
 make backend-test     # тесты бекенда

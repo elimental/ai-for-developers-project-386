@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs fast checks before each commit.
+# Full test suite (make check) runs in CI.
+set -e
+make api-lint frontend-lint frontend-typecheck backend-lint
