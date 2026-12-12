@@ -3,9 +3,7 @@ import "@typespec/openapi3";
 
 using TypeSpec.Http;
 
-@service(#{
-  title: "Calendar API",
-})
+@service(#{ title: "Calendar API" })
 @server("http://localhost:8080", "Local server")
 namespace CalendarApi;
 
@@ -51,10 +49,12 @@ model ErrorResponse {
 interface MeetingTypes {
   @get list(): MeetingType[];
   @post create(@body body: CreateMeetingTypeRequest): MeetingType;
-  @get read(@path id: int64): MeetingType | {
-    @statusCode statusCode: 404;
-    @body body: ErrorResponse;
-  };
+  @get read(@path id: int64):
+    | MeetingType
+    | {
+        @statusCode statusCode: 404;
+        @body body: ErrorResponse;
+      };
 }
 
 @route("/meeting-types/{meetingTypeId}/slots")
@@ -65,8 +65,10 @@ interface Slots {
 @route("/bookings")
 interface Bookings {
   @get list(): Booking[];
-  @post create(@body body: CreateBookingRequest): Booking | {
-    @statusCode statusCode: 409;
-    @body body: ErrorResponse;
-  };
+  @post create(@body body: CreateBookingRequest):
+    | Booking
+    | {
+        @statusCode statusCode: 409;
+        @body body: ErrorResponse;
+      };
 }
