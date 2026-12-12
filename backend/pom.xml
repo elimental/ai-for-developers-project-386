@@ -21,6 +21,7 @@
     <java.version>21</java.version>
     <kotlin.version>2.5.0</kotlin.version>
     <openapi-generator.version>7.14.0</openapi-generator.version>
+    <detekt.version>1.23.8</detekt.version>
   </properties>
 
   <dependencies>
@@ -117,6 +118,23 @@
               </configOptions>
               <skipIfSpecIsUnchanged>true</skipIfSpecIsUnchanged>
             </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>com.github.ozsie</groupId>
+        <artifactId>detekt-maven-plugin</artifactId>
+        <version>${detekt.version}</version>
+        <configuration>
+          <config>${project.basedir}/detekt.yml</config>
+        </configuration>
+        <executions>
+          <execution>
+            <id>detekt-check</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
           </execution>
         </executions>
       </plugin>

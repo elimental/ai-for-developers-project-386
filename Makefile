@@ -27,8 +27,8 @@ backend-build: ## Build backend (skips tests)
 backend-test: ## Run backend tests
 	cd backend && mvn $(MAVEN_FLAGS) test
 
-backend-lint: ## Lint backend (ktlint via maven)
-	cd backend && mvn $(MAVEN_FLAGS) antrun:run@ktlint-check 2>/dev/null || true
+backend-lint: ## Run detekt on backend
+	cd backend && mvn -B detekt:check
 
 # ── Frontend ───────────────────────────────────────────────────────────────────
 
@@ -51,7 +51,7 @@ frontend-typecheck: frontend-install ## Type-check frontend
 
 install: api-install frontend-install ## Install all dependencies
 
-check: api-lint frontend-lint frontend-typecheck frontend-test backend-test ## Run all checks (lint + typecheck + tests)
+check: api-lint frontend-lint frontend-typecheck frontend-test backend-lint backend-test ## Run all checks (lint + typecheck + tests)
 
 # ── Dev environment ────────────────────────────────────────────────────────────
 

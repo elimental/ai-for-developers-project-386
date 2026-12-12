@@ -63,6 +63,9 @@ jobs:
       - name: Test frontend
         run: cd frontend && npm run test
 
+      - name: Lint backend (detekt)
+        run: cd backend && mvn -B detekt:check
+
       - name: Test backend
         run: cd backend && mvn -B test
         env:
