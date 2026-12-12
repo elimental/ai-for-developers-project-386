@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: calendar
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/calendar}
+    username: ${DATASOURCE_USERNAME:calendar}
+    password: ${DATASOURCE_PASSWORD:calendar}
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8080
