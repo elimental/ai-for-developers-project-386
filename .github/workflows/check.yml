@@ -8,21 +8,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
 
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_DB: calendar_test
-          POSTGRES_USER: calendar
-          POSTGRES_PASSWORD: calendar
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 5
-
     steps:
       - uses: actions/checkout@v5
 
@@ -68,7 +53,3 @@ jobs:
 
       - name: Test backend
         run: cd backend && mvn -B test
-        env:
-          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/calendar_test
-          SPRING_DATASOURCE_USERNAME: calendar
-          SPRING_DATASOURCE_PASSWORD: calendar

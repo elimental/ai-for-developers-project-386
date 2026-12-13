@@ -7,7 +7,13 @@ paths:
   /bookings:
     get:
       operationId: Bookings_list
-      parameters: []
+      parameters:
+        - name: includePast
+          in: query
+          required: false
+          schema:
+            type: boolean
+          explode: false
       responses:
         '200':
           description: The request has succeeded.
@@ -21,12 +27,24 @@ paths:
       operationId: Bookings_create
       parameters: []
       responses:
-        '200':
-          description: The request has succeeded.
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Booking'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '409':
           description: The request conflicts with the current state of the server.
           content:
@@ -56,12 +74,18 @@ paths:
       operationId: MeetingTypes_create
       parameters: []
       responses:
-        '200':
-          description: The request has succeeded.
+        '201':
+          description: The request has succeeded and a new resource has been created as a result.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/MeetingType'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
       requestBody:
         required: true
         content:
@@ -110,6 +134,12 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/AvailableSlot'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 components:
   schemas:
     AvailableSlot:
@@ -129,6 +159,7 @@ components:
       required:
         - id
         - meetingTypeId
+        - meetingTypeName
         - guestName
         - guestEmail
         - startTime
@@ -140,10 +171,15 @@ components:
         meetingTypeId:
           type: integer
           format: int64
+        meetingTypeName:
+          type: string
         guestName:
           type: string
+          minLength: 1
+          maxLength: 100
         guestEmail:
           type: string
+          maxLength: 254
         startTime:
           type: string
           format: date-time
@@ -163,8 +199,13 @@ components:
           format: int64
         guestName:
           type: string
+          minLength: 1
+          maxLength: 100
         guestEmail:
           type: string
+          minLength: 3
+          maxLength: 254
+          pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
         startTime:
           type: string
           format: date-time
@@ -177,16 +218,44 @@ components:
       properties:
         name:
           type: string
+          minLength: 1
+          maxLength: 100
         description:
           type: string
+          maxLength: 500
         durationMinutes:
           type: integer
           format: int32
+          minimum: 30
+          maximum: 240
+    ErrorCode:
+      type: string
+      enum:
+        - VALIDATION_ERROR
+        - NOT_FOUND
+        - SLOT_TAKEN
     ErrorResponse:
       type: object
       required:
+        - code
         - message
       properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          type: string
+        fieldErrors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+    FieldError:
+      type: object
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
         message:
           type: string
     MeetingType:
@@ -202,11 +271,16 @@ components:
           format: int64
         name:
           type: string
+          minLength: 1
+          maxLength: 100
         description:
           type: string
+          maxLength: 500
         durationMinutes:
           type: integer
           format: int32
+          minimum: 30
+          maximum: 240
 servers:
   - url: http://localhost:8080
     description: Local server

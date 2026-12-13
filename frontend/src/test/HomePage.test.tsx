@@ -1,8 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { http, HttpResponse } from 'msw'
 import App from '../App'
+import { server } from './server'
 
 function renderApp(initialPath = '/') {
+  server.use(http.get('/api/meeting-types', () => HttpResponse.json([])))
   render(
     <MemoryRouter initialEntries={[initialPath]}>
       <App />
@@ -38,7 +41,7 @@ describe('Главная страница', () => {
     ).toHaveAttribute('href', '/meeting-types')
   })
 
-  it('по ссылке открывает заглушку каталога', () => {
+  it('по ссылке открывает каталог типов встреч', () => {
     renderApp()
     fireEvent.click(
       screen.getByRole('link', { name: 'Выбрать тип встречи' }),
@@ -49,7 +52,7 @@ describe('Главная страница', () => {
   })
 })
 
-describe('Заглушка каталога', () => {
+describe('Каталог: навигация', () => {
   it('ссылка «На главную» возвращает на главную', () => {
     renderApp('/meeting-types')
     fireEvent.click(screen.getByRole('link', { name: 'На главную' }))
