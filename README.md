@@ -90,7 +90,7 @@ docker run --rm -e PORT=8080 -p 8080:8080 calendar-app
    ```
 3. Запустите агента в корне репозитория и разрешите проектную конфигурацию (project trust). Проверьте подключение командой `pi mcp list` — сервер `render` должен быть в состоянии connected.
 4. *Вариант с OAuth:* уберите блок `headers` из `.pi/mcp.json` (или используйте пользовательскую конфигурацию) и выполните `/mcp login render` — вход через браузер, данные сессии хранятся вне репозитория.
-5. Попросите агента выкатить се��вис: `render_list_workspaces` → выбрать workspace → `render_create_web_service` с параметрами `runtime=docker`, `plan=free`, `dockerfilePath=./Dockerfile`, `repo=<url репозитория>`, `branch=<ветка>`. Затем `render_get_deploy` покажет статус, а проверить работу можно запросом на `/actuator/health`.
+5. Попросите агента выкатить сервис: `render_list_workspaces` → выбрать workspace → `render_create_web_service` с параметрами `runtime=docker`, `plan=free`, `dockerfilePath=./Dockerfile`, `repo=<url репозитория>`, `branch=<ветка>`. Затем `render_get_deploy` покажет статус, а проверить работу можно запросом на `/actuator/health`.
 
 Порт задаёт сама платформа через `PORT`; приложение его подхватывает. Для воспроизводимости в репозитории есть и Blueprint [`render.yaml`](render.yaml).
 
