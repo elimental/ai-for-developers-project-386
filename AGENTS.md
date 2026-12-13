@@ -47,6 +47,10 @@ docs: описать API в README
 
 Типы: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`.
 
+## Релизы
+
+Релизы автоматизирует release-please (`.github/workflows/release-please.yml`): после мерджа в `main` он по Conventional Commits открывает и обновляет release-PR (версия по semver + `CHANGELOG.md`); мердж этого PR создаёт тег и GitHub Release. `feat` → minor, `fix` → patch, `feat!`/`BREAKING CHANGE` → major. Версия репозитория одна, хранится в `.release-please-manifest.json`.
+
 ## API контракт
 
 Контракт описывается в `api/main.tsp`. После изменений:
