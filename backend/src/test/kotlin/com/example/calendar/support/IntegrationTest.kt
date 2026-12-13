@@ -67,11 +67,15 @@ abstract class IntegrationTest {
         meetingTypeId: Long,
         start: Instant,
         end: Instant,
+        guestName: String = "Гость",
+        guestEmail: String = "guest@example.com",
     ) {
         jdbc.update(
             "INSERT INTO booking (meeting_type_id, guest_name, guest_email, start_at, end_at) " +
-                "VALUES (?, 'Гость', 'guest@example.com', ?, ?)",
+                "VALUES (?, ?, ?, ?, ?)",
             meetingTypeId,
+            guestName,
+            guestEmail,
             OffsetDateTime.ofInstant(start, ZoneOffset.UTC),
             OffsetDateTime.ofInstant(end, ZoneOffset.UTC),
         )
