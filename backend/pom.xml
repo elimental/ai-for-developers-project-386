@@ -55,6 +55,12 @@
       <scope>runtime</scope>
     </dependency>
     <dependency>
+      <!-- In-memory БД для профиля standalone (контейнер без внешних зависимостей) -->
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
