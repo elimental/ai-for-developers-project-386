@@ -70,6 +70,7 @@ class BookingsCreateTest : IntegrationTest() {
         book(id, "2030-01-08T06:00:00Z", guestName = "Боря").andExpect {
             status { isConflict() }
             jsonPath("$.code") { value("SLOT_TAKEN") }
+            jsonPath("$.fieldErrors") { doesNotExist() }
         }
         assertEquals(1, bookingCount())
     }
