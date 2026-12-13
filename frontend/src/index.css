@@ -283,3 +283,20 @@ button.button:disabled {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.checkbox {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.meetings {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meetings th,
+.meetings td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #d2d6dc;
+  text-align: left;
+}

@@ -7,6 +7,7 @@ import { server } from './server'
 const intro = { id: 1, name: 'Знакомство', description: '', durationMinutes: 30 }
 
 function renderAdmin() {
+  server.use(http.get('/api/bookings', () => HttpResponse.json([])))
   render(
     <MemoryRouter initialEntries={['/admin']}>
       <App />
