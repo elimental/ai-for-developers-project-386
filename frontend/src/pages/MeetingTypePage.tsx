@@ -2,24 +2,34 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { apiError } from '../api/errors'
-import type { MeetingType } from '../api/generated'
+import type { AvailableSlot, MeetingType } from '../api/generated'
+import SlotPicker from '../components/SlotPicker'
+import { formatDay, formatTime } from '../time'
 
 type State =
   | { status: 'loading' }
   | { status: 'notFound' }
   | { status: 'error' }
-  | { status: 'ready'; type: MeetingType }
+  | { status: 'ready'; type: MeetingType; slots: AvailableSlot[] }
 
 function MeetingTypePage() {
   const { id } = useParams()
   const [state, setState] = useState<State>({ status: 'loading' })
+  const [selected, setSelected] = useState<AvailableSlot | null>(null)
 
   useEffect(() => {
     let active = true
     setState({ status: 'loading' })
-    api
-      .meetingTypesRead({ id: Number(id) })
-      .then((response) => active && setState({ status: 'ready', type: response.data }))
+    setSelected(null)
+    const meetingTypeId = Number(id)
+    Promise.all([
+      api.meetingTypesRead({ id: meetingTypeId }),
+      api.slotsList({ meetingTypeId }),
+    ])
+      .then(
+        ([type, slots]) =>
+          active && setState({ status: 'ready', type: type.data, slots: slots.data }),
+      )
       .catch((error) => {
         if (!active) return
         setState({ status: apiError(error)?.status === 404 ? 'notFound' : 'error' })
@@ -48,6 +58,13 @@ function MeetingTypePage() {
             {state.type.durationMinutes} мин
             {state.type.description && ` · ${state.type.description}`}
           </p>
+          <h2>Выберите время</h2>
+          <SlotPicker slots={state.slots} onPick={setSelected} />
+          {selected && (
+            <p className="selected">
+              Выбрано: {formatDay(selected.startTime)}, {formatTime(selected.startTime)} МСК
+            </p>
+          )}
         </>
       )}
       <Link className="link" to="/meeting-types">

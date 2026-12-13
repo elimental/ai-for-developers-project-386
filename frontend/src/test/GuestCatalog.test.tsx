@@ -37,6 +37,7 @@ describe('Каталог типов встреч', () => {
     server.use(
       http.get('/api/meeting-types', () => HttpResponse.json([intro])),
       http.get('/api/meeting-types/1', () => HttpResponse.json(intro)),
+      http.get('/api/meeting-types/1/slots', () => HttpResponse.json([])),
     )
     renderApp('/meeting-types')
 
@@ -50,7 +51,10 @@ describe('Каталог типов встреч', () => {
 
 describe('Страница типа встречи', () => {
   it('показывает данные типа, загруженные одним запросом по id', async () => {
-    server.use(http.get('/api/meeting-types/2', () => HttpResponse.json(consult)))
+    server.use(
+      http.get('/api/meeting-types/2', () => HttpResponse.json(consult)),
+      http.get('/api/meeting-types/2/slots', () => HttpResponse.json([])),
+    )
     renderApp('/meeting-types/2')
 
     expect(
@@ -60,10 +64,11 @@ describe('Страница типа встречи', () => {
   })
 
   it('для неизвестного id (404) показывает «не найден»', async () => {
+    const notFound = () =>
+      HttpResponse.json({ code: 'NOT_FOUND', message: 'Тип встречи не найден' }, { status: 404 })
     server.use(
-      http.get('/api/meeting-types/999', () =>
-        HttpResponse.json({ code: 'NOT_FOUND', message: 'Тип встречи не найден' }, { status: 404 }),
-      ),
+      http.get('/api/meeting-types/999', notFound),
+      http.get('/api/meeting-types/999/slots', notFound),
     )
     renderApp('/meeting-types/999')
 
