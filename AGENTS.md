@@ -22,6 +22,8 @@ make frontend-test    # тесты фронтенда
 make frontend-lint    # линтер фронтенда
 make frontend-typecheck  # проверка типов фронтенда
 make api-lint         # проверить форматирование TypeSpec
+make e2e-install      # поставить зависимости e2e и браузер Chromium (Playwright)
+make e2e              # браузерный тест основного сценария на отдельном docker compose-стеке (порты 5432, 8080, 5173 должны быть свободны)
 make backend-build    # собрать бэкенд без тестов
 make backend-lint     # запустить detekt на бэкенде
 make frontend-build   # собрать фронтенд
