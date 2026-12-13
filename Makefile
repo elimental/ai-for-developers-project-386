@@ -1,6 +1,6 @@
 .PHONY: help install api-build api-lint backend-build backend-test backend-lint \
         frontend-install frontend-build frontend-test frontend-lint frontend-typecheck \
-        check start stop hooks-install
+        e2e-install e2e check start stop hooks-install
 
 MAVEN_FLAGS := -B
 
@@ -46,6 +46,18 @@ frontend-lint: frontend-install ## Lint frontend
 
 frontend-typecheck: frontend-install ## Type-check frontend
 	cd frontend && npm run typecheck
+
+# ── E2E (Playwright) ───────────────────────────────────────────────────────────
+
+e2e-install: ## Install e2e dependencies and the Chromium browser
+	cd e2e && npm install && npx playwright install chromium
+
+e2e: ## Run the browser e2e test on a throwaway docker compose stack (ports 5432, 8080, 5173 must be free)
+	docker compose -p calendar-e2e up -d --build
+	@status=0; \
+	  ./e2e/wait-for-stack.sh && (cd e2e && npm test) || status=$$?; \
+	  docker compose -p calendar-e2e down -v; \
+	  exit $$status
 
 # ── Combined ───────────────────────────────────────────────────────────────────
 

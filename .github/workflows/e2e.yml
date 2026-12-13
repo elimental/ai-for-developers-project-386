@@ -1,0 +1,51 @@
+name: e2e
+
+on:
+  push:
+    branches: ["**"]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Install e2e deps
+        run: cd e2e && npm ci
+
+      - name: Install Chromium
+        run: cd e2e && npx playwright install --with-deps chromium
+
+      - name: Start stack
+        run: docker compose up -d --build
+
+      - name: Wait for stack
+        run: ./e2e/wait-for-stack.sh
+
+      - name: Run e2e
+        run: cd e2e && npm test
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+
+      - name: Stack logs
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
