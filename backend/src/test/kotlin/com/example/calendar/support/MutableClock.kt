@@ -15,7 +15,7 @@ class MutableClock(
 
     override fun getZone(): ZoneId = ZoneOffset.UTC
 
-    override fun withZone(zone: ZoneId): Clock = this
+    override fun withZone(zone: ZoneId): Clock = fixed(current, zone)
 
     override fun instant(): Instant = current
 }

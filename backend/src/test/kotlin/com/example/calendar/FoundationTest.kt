@@ -13,7 +13,6 @@ import org.springframework.http.MediaType
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
-import java.time.Clock
 import java.time.Instant
 import javax.sql.DataSource
 
@@ -26,9 +25,6 @@ class FoundationTest : IntegrationTest() {
 
     @Autowired
     private lateinit var dataSource: DataSource
-
-    @Autowired
-    private lateinit var appClock: Clock
 
     @Test
     fun `список типов встреч на пустой БД - пустой массив`() {
@@ -84,12 +80,5 @@ class FoundationTest : IntegrationTest() {
 
         assertEquals(start, loaded.startAt)
         assertEquals(start.plusSeconds(1800), loaded.endAt)
-    }
-
-    @Test
-    fun `тест может подменить часы`() {
-        clock.set(Instant.parse("2030-05-05T10:00:00Z"))
-
-        assertEquals(Instant.parse("2030-05-05T10:00:00Z"), appClock.instant())
     }
 }

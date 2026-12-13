@@ -1,10 +1,10 @@
 package com.example.calendar.booking
 
+import com.example.calendar.toApiTime
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Repository
 import java.time.Instant
 import java.time.OffsetDateTime
-import java.time.ZoneOffset
 
 /** Строка списка встреч: бронирование вместе с названием его типа встречи. */
 data class BookingListItem(
@@ -37,7 +37,7 @@ class BookingQueries(
             """.trimIndent(),
         )
             .param("includePast", includePast)
-            .param("now", OffsetDateTime.ofInstant(now, ZoneOffset.UTC))
+            .param("now", now.toApiTime())
             .query { rs, _ ->
                 BookingListItem(
                     id = rs.getLong("id"),

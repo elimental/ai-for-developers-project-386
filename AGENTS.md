@@ -52,7 +52,7 @@ docs: описать API в README
 Контракт описывается в `api/main.tsp`. После изменений:
 
 1. `make api-build` — генерирует `openapi.yaml`
-2. `make frontend-install && cd frontend && npm run generate-client` — обновляет клиент в `frontend/src/api/generated/`
+2. `make frontend-install && cd frontend && npm run generate-client` — обновляет клиент в `frontend/src/api/generated/` (клиент закоммичен: без него не собираются CI и Docker-образ фронтенда, после смены контракта обновляйте и коммитьте его)
 
 Серверные интерфейсы генерируются из `openapi.yaml` плагином `openapi-generator-maven-plugin` при сборке бекенда.
 

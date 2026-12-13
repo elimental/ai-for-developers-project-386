@@ -10,7 +10,6 @@ dist/
 
 ## Generated
 api/tsp-output/
-frontend/src/api/generated/
 
 ## IDE
 .idea/

@@ -3,12 +3,11 @@ package com.example.calendar.booking
 import com.example.calendar.api.BookingsApi
 import com.example.calendar.model.Booking
 import com.example.calendar.model.CreateBookingRequest
+import com.example.calendar.toApiTime
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.RestController
 import java.time.Clock
-import java.time.OffsetDateTime
-import java.time.ZoneOffset
 
 @RestController
 class BookingsController(
@@ -30,8 +29,8 @@ internal fun BookingWithType.toApi() =
         meetingTypeName = meetingType.name,
         guestName = booking.guestName,
         guestEmail = booking.guestEmail,
-        startTime = OffsetDateTime.ofInstant(booking.startAt, ZoneOffset.UTC),
-        endTime = OffsetDateTime.ofInstant(booking.endAt, ZoneOffset.UTC),
+        startTime = booking.startAt.toApiTime(),
+        endTime = booking.endAt.toApiTime(),
     )
 
 internal fun BookingListItem.toApi() =
@@ -41,6 +40,6 @@ internal fun BookingListItem.toApi() =
         meetingTypeName = meetingTypeName,
         guestName = guestName,
         guestEmail = guestEmail,
-        startTime = OffsetDateTime.ofInstant(startAt, ZoneOffset.UTC),
-        endTime = OffsetDateTime.ofInstant(endAt, ZoneOffset.UTC),
+        startTime = startAt.toApiTime(),
+        endTime = endAt.toApiTime(),
     )
