@@ -3,8 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { apiError } from '../api/errors'
 import type { AvailableSlot, MeetingType } from '../api/generated'
-import SlotPicker from '../components/SlotPicker'
-import { formatDay, formatTime } from '../time'
+import BookingFlow from '../components/BookingFlow'
 
 type State =
   | { status: 'loading' }
@@ -15,12 +14,10 @@ type State =
 function MeetingTypePage() {
   const { id } = useParams()
   const [state, setState] = useState<State>({ status: 'loading' })
-  const [selected, setSelected] = useState<AvailableSlot | null>(null)
 
   useEffect(() => {
     let active = true
     setState({ status: 'loading' })
-    setSelected(null)
     const meetingTypeId = Number(id)
     Promise.all([
       api.meetingTypesRead({ id: meetingTypeId }),
@@ -58,13 +55,7 @@ function MeetingTypePage() {
             {state.type.durationMinutes} мин
             {state.type.description && ` · ${state.type.description}`}
           </p>
-          <h2>Выберите время</h2>
-          <SlotPicker slots={state.slots} onPick={setSelected} />
-          {selected && (
-            <p className="selected">
-              Выбрано: {formatDay(selected.startTime)}, {formatTime(selected.startTime)} МСК
-            </p>
-          )}
+          <BookingFlow key={state.type.id} type={state.type} initialSlots={state.slots} />
         </>
       )}
       <Link className="link" to="/meeting-types">
