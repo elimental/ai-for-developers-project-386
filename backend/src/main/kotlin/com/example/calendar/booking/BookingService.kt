@@ -52,9 +52,19 @@ class BookingService(
         return BookingWithType(insert(record), meetingType)
     }
 
+    /**
+     * Проверка пересечений и вставка выполняются под общей блокировкой процесса: это нужно БД без
+     * EXCLUDE-ограничения (H2 в профиле standalone, ADR 0002). В PostgreSQL окончательным арбитром
+     * остаётся ограничение (ADR 0001).
+     */
     private fun insert(record: BookingRecord): BookingRecord =
         try {
-            bookings.save(record)
+            synchronized(insertLock) {
+                if (bookings.findOverlapping(record.startAt, record.endAt).isNotEmpty()) {
+                    throw SlotTakenException("Это время только что заняли")
+                }
+                bookings.save(record)
+            }
         } catch (e: DataIntegrityViolationException) {
             if (e.isExclusionViolation()) throw SlotTakenException("Это время только что заняли")
             throw e
@@ -64,6 +74,8 @@ class BookingService(
         generateSequence(this) { it.cause }
             .filterIsInstance<SQLException>()
             .any { it.sqlState == EXCLUSION_VIOLATION }
+
+    private val insertLock = Any()
 
     private companion object {
         /** SQLSTATE exclusion_violation (ADR 0001). */
