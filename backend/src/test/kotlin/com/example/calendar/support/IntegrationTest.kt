@@ -13,6 +13,9 @@ import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.test.web.servlet.MockMvc
 import org.testcontainers.postgresql.PostgreSQLContainer
 import java.time.Clock
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 
 @TestConfiguration(proxyBeanMethods = false)
 class TestInfrastructure {
@@ -45,5 +48,32 @@ abstract class IntegrationTest {
     @BeforeEach
     fun cleanDatabase() {
         jdbc.execute("TRUNCATE booking, meeting_type RESTART IDENTITY CASCADE")
+    }
+
+    /** Вставляет тип встречи напрямую в БД и возвращает его id. */
+    protected fun insertMeetingType(
+        durationMinutes: Int,
+        name: String = "Тип $durationMinutes",
+    ): Long =
+        jdbc.queryForObject(
+            "INSERT INTO meeting_type (name, description, duration_minutes) VALUES (?, '', ?) RETURNING id",
+            Long::class.java,
+            name,
+            durationMinutes,
+        )!!
+
+    /** Вставляет бронирование напрямую в БД (минуя API). */
+    protected fun insertBooking(
+        meetingTypeId: Long,
+        start: Instant,
+        end: Instant,
+    ) {
+        jdbc.update(
+            "INSERT INTO booking (meeting_type_id, guest_name, guest_email, start_at, end_at) " +
+                "VALUES (?, 'Гость', 'guest@example.com', ?, ?)",
+            meetingTypeId,
+            OffsetDateTime.ofInstant(start, ZoneOffset.UTC),
+            OffsetDateTime.ofInstant(end, ZoneOffset.UTC),
+        )
     }
 }
