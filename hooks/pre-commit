@@ -1,5 +1,5 @@
 #!/bin/sh
 # Runs fast checks before each commit.
-# Full test suite (make check) runs in CI.
+# Полный прогон (make check-all: генерация, тесты, Playwright) идёт в CI на каждый push.
 set -e
 make api-lint frontend-lint frontend-typecheck backend-lint

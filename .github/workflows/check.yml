@@ -26,30 +26,28 @@ jobs:
           cache-dependency-path: |
             api/package-lock.json
             frontend/package-lock.json
+            e2e/package-lock.json
 
-      - name: Install API deps
-        run: cd api && npm ci
+      - name: Install dependencies
+        run: |
+          (cd api && npm ci)
+          (cd frontend && npm ci)
+          (cd e2e && npm ci)
 
-      - name: Compile TypeSpec
-        run: cd api && npm run build
+      - name: Install Chromium (system deps)
+        run: cd e2e && npx playwright install --with-deps chromium
 
-      - name: Lint TypeSpec
-        run: cd api && npm run lint
+      # Единая команда: генерация (+проверка расхождений), линтеры, typecheck,
+      # тесты клиента и API, Playwright на настоящем стеке.
+      # Те же шаги локально: make check-all
+      - name: make check-all
+        run: make check-all
 
-      - name: Install frontend deps
-        run: cd frontend && npm ci
-
-      - name: Lint frontend
-        run: cd frontend && npm run lint
-
-      - name: Typecheck frontend
-        run: cd frontend && npm run typecheck
-
-      - name: Test frontend
-        run: cd frontend && npm run test
-
-      - name: Lint backend (detekt)
-        run: cd backend && mvn -B detekt:check
-
-      - name: Test backend
-        run: cd backend && mvn -B test
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
