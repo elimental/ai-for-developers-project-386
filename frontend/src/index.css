@@ -300,3 +300,45 @@ button.button:disabled {
   border-bottom: 1px solid #d2d6dc;
   text-align: left;
 }
+
+.meetings td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .meetings,
+  .meetings tbody,
+  .meetings tr,
+  .meetings td {
+    display: block;
+  }
+
+  .meetings thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .meetings tr {
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0;
+    border: 1px solid #d2d6dc;
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+
+  .meetings td {
+    display: flex;
+    gap: 0.75rem;
+    border-bottom: none;
+  }
+
+  .meetings td::before {
+    content: attr(data-label);
+    flex: 0 0 4.5rem;
+    color: #616e7c;
+    font-weight: 600;
+  }
+}
