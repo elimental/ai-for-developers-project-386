@@ -57,13 +57,13 @@ function MeetingsTab() {
           <tbody>
             {state.bookings.map((booking) => (
               <tr key={booking.id}>
-                <td>
+                <td data-label="Когда">
                   {formatDay(booking.startTime)}, {formatTime(booking.startTime)}–
                   {formatTime(booking.endTime)}
                 </td>
-                <td>{booking.meetingTypeName}</td>
-                <td>{booking.guestName}</td>
-                <td>{booking.guestEmail}</td>
+                <td data-label="Тип">{booking.meetingTypeName}</td>
+                <td data-label="Гость">{booking.guestName}</td>
+                <td data-label="Email">{booking.guestEmail}</td>
               </tr>
             ))}
           </tbody>
