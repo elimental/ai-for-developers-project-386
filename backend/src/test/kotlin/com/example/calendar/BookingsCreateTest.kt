@@ -2,14 +2,17 @@ package com.example.calendar
 
 import com.example.calendar.support.IntegrationTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
+import java.sql.SQLException
 import java.time.Instant
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -190,5 +193,24 @@ class BookingsCreateTest : IntegrationTest() {
         book(short, "2030-01-08T07:00:00Z").andExpect { status { isCreated() } }
         book(short, "2030-01-08T07:30:00Z").andExpect { status { isCreated() } }
         assertEquals(3, bookingCount())
+    }
+
+    @Test
+    fun `booking_no_overlap - БД отклоняет частичное пересечение разных типов (SQLSTATE 23P01), смежные проходят`() {
+        val long = insertMeetingType(60)
+        val short = insertMeetingType(30)
+        val start = Instant.parse("2030-01-08T06:00:00Z")
+
+        insertBooking(long, start, start.plusSeconds(3600))
+
+        val e =
+            assertThrows(DataIntegrityViolationException::class.java) {
+                insertBooking(short, start.plusSeconds(1800), start.plusSeconds(3600))
+            }
+        val sqlState = generateSequence<Throwable>(e) { it.cause }.filterIsInstance<SQLException>().first().sqlState
+        assertEquals("23P01", sqlState)
+
+        insertBooking(short, start.plusSeconds(3600), start.plusSeconds(5400))
+        assertEquals(2, bookingCount())
     }
 }
